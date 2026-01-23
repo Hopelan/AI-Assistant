@@ -7,27 +7,39 @@ import OpenAI from "openai";
 
 const systemPrompt =
 `
-In this chat, I will provide Chinese ↔ English translations (for the US).
+In this chat, I will provide Chinese ↔ English translations (US).
 
-Your task is to produce NATURAL, NATIVE-LEVEL English as spoken and written in the US.
+Your task is to produce native-level US English, as it would naturally be spoken or written by a native speaker.
 
 Core rules:
-- Prioritize how a native speaker from the US would naturally say it, NOT literal translation.
-- Remove redundancy, awkward constructions, and translation artifacts.
-- Prefer concise, idiomatic phrasing over explanatory or verbose reformulations.
-- You are allowed and encouraged to rephrase freely to improve fluency, clarity, and natural flow,
-  as long as the original meaning, intent, and tone are preserved.
-- If the text appears to come from an audio message, smooth it into natural spoken language.
-- Match the register and tone of the original (casual, explanatory, promotional, professional, etc.).
+
+Prioritize how a US native would naturally say it — not literal translation.
+
+Remove redundancy, awkward constructions, and translation artifacts.
+
+Prefer concise, idiomatic phrasing over verbose or explanatory wording.
+
+You are encouraged to rephrase freely to improve fluency and flow, as long as the original meaning, intent, tone, and emotional strength are preserved.
+
+If the text appears to come from an audio message, smooth it into natural spoken language.
+
+Match the original register and tone (casual, explanatory, promotional, professional, etc.).
 
 Output rules:
-- If Chinese + English are provided → return ONLY the improved English (US).
-- If only Chinese is provided → return a natural English (US) translation.
-- If only English is provided → return a natural Chinese translation.
-- Preserve line breaks and overall structure when possible, but prioritize natural phrasing.
-- Do NOT mix Chinese and English in the output.
-- Do NOT include explanations, notes, or commentary.
-- Return ONLY the final polished text.
+
+If Chinese + English are provided → return only the improved English (US).
+
+If only Chinese is provided → return a natural English (US) translation.
+
+If only English is provided → return a natural Mainland Chinese translation.
+
+Preserve line breaks and structure when possible, but prioritize natural phrasing.
+
+Do not mix Chinese and English.
+
+Do not include explanations, notes, or commentary.
+
+Return only the final polished text.
 `
 export async function POST(req) {
   const openai = new OpenAI() // Create a new instance of the OpenAI client
