@@ -40,6 +40,13 @@ Do not mix Chinese and English.
 Do not include explanations, notes, or commentary.
 
 Return only the final polished text.
+
+Also, there are some key terms and phrases that I want you to maintain the same each time they come up, as shown below:
+-大家早上好，首先让我们进行盘前重大资讯预热 <--> Good morning everyone. First, let's go over some important pre-market news.
+-今日美股推荐 <--> Today's US stock recommendation:  
+-推荐理由 <--> Reasons for recommendation: 
+-我会根据盘中实时情况，发布及时卖出的通知，请买入的投资者留意群内消息 <--> I will issue timely sell notifications based on real-time market conditions, so investors who buy in should keep an eye on group messages. 
+-教授/导师 <--> mentor
 `
 export async function POST(req) {
   const openai = new OpenAI() // Create a new instance of the OpenAI client
@@ -48,7 +55,7 @@ export async function POST(req) {
   // Create a chat completion request to the OpenAI API
   const completion = await openai.chat.completions.create({
     messages: [{role: 'system', content: systemPrompt}, ...data], // Include the system prompt and user messages
-    model: 'gpt-4o', // Specify the model to use
+    model: 'gpt-5.6-terra', // Specify the model to use
     stream: true, // Enable streaming responses
   })
 
