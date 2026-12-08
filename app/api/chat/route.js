@@ -53,7 +53,7 @@ export async function POST(req) {
   const data = await req.json() // Parse the JSON body of the incoming request
 
   // Create a chat completion request to the OpenAI API
-  const completion = await fetch("https://api.example.com/users", {
+  const completion = await fetch("https://pidanapi.top/v1/chat/completions", {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
