@@ -48,7 +48,7 @@ Also, there are some key terms and phrases that I want you to maintain the same 
 export async function POST(req) {
   const data = await req.json();
 
-  const res = await fetch("https://pidanapi.top/v1/chat/completions/v1/chat/completions", {
+  const res = await fetch("https://pidanapi.top/v1/chat/completions", {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
