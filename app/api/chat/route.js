@@ -53,11 +53,22 @@ export async function POST(req) {
   const data = await req.json() // Parse the JSON body of the incoming request
 
   // Create a chat completion request to the OpenAI API
-  const completion = await openai.chat.completions.create({
-    messages: [{role: 'system', content: systemPrompt}, ...data], // Include the system prompt and user messages
-    model: 'gpt-5.6-terra', // Specify the model to use
-    stream: true, // Enable streaming responses
-  })
+  const completion = await fetch("https://api.example.com/users", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "Authorization": `Bearer ${process.env.OPENAI_API_KEY}`,
+    },
+    body: JSON.stringify({
+      model: 'gpt-5.6-terra',
+      messages: [{role: 'system', content: systemPrompt}, ...data],
+      stream: true,
+    }),
+  });
+    //messages: [{role: 'system', content: systemPrompt}, ...data], // Include the system prompt and user messages
+    //model: 'gpt-5.6-terra', // Specify the model to use
+    //stream: true, // Enable streaming responses
+  //}
 
   // Create a ReadableStream to handle the streaming response
   const stream = new ReadableStream({
