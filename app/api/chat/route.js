@@ -77,7 +77,9 @@ export async function POST(req) {
     );
   }
 
-  return NextResponse.json({                    // ← no "new"
-    reply: completion.choices[0].message.content,
+  const reply = completion.choices[0].message.content;
+
+  return new NextResponse(reply, {
+    headers: { "Content-Type": "text/plain; charset=utf-8" },
   });
 }
