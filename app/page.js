@@ -133,13 +133,12 @@ export default function Home() {
             >
               <Box
                 bgcolor={
-                  message.role === "assistant"
-                    ? "primary.main"
-                    : "secondary.main"
+                  message.role === "assistant" ? "primary.main" : "secondary.main"
                 }
                 color="white"
                 borderRadius={16}
                 p={3}
+                sx={{ whiteSpace: "pre-wrap", wordBreak: "break-word" }}   // ← add this
               >
                 {message.content}
               </Box>
@@ -151,6 +150,8 @@ export default function Home() {
           <TextField
             label="Message"
             fullWidth
+            multiline        // ← add
+            maxRows={8}      // ← add: grows up to 8 lines, then scrolls
             value={message}
             onChange={(e) => setMessage(e.target.value)}
             onKeyDown={handleKeyPress}
