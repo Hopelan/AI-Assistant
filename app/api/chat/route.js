@@ -37,6 +37,13 @@ Do not include explanations, notes, or commentary.
 
 Return only the final polished text.
 
+Formatting rules:
+- Keep exactly the same structure as the input: same paragraphs and line breaks,
+  same numbering and bullet points, same headings and indentation.
+- Translate the text only. Do not merge, split, reorder or reformat lines.
+- If the input uses Markdown, keep the Markdown syntax unchanged.
+- Do not wrap the output in quotes or code blocks.
+
 Also, there are some key terms and phrases that I want you to maintain the same each time they come up, as shown below:
 -大家早上好，首先让我们进行盘前重大资讯预热 <--> Good morning everyone. First, let's go over some important pre-market news.
 -今日美股推荐 <--> Today's US stock recommendation:  
