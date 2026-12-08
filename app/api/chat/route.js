@@ -91,5 +91,6 @@ export async function POST(req) {
     },
   })
 */
-  return new NextResponse.json({ reply: completion.choices[0].message.content });
+  return new NextResponse.json({ reply: completion.choices[0].message.content })
+}
   
