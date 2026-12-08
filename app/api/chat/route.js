@@ -55,7 +55,7 @@ export async function POST(req) {
       "Authorization": `Bearer ${process.env.OPENAI_API_KEY}`,
     },
     body: JSON.stringify({
-      model: "gpt-5.6-terra",
+      model: "gpt-6.2-sol",
       messages: [{ role: "system", content: systemPrompt }, ...data],
     }),
   });
