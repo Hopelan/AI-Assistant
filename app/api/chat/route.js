@@ -62,7 +62,6 @@ export async function POST(req) {
     body: JSON.stringify({
       model: 'gpt-5.6-terra',
       messages: [{role: 'system', content: systemPrompt}, ...data],
-      stream: true,
     }),
   });
     //messages: [{role: 'system', content: systemPrompt}, ...data], // Include the system prompt and user messages
@@ -71,11 +70,12 @@ export async function POST(req) {
   //}
 
   // Create a ReadableStream to handle the streaming response
+  /*
   const stream = new ReadableStream({
     async start(controller) {
       const encoder = new TextEncoder() // Create a TextEncoder to convert strings to Uint8Array
       try {
-        // Iterate over the streamed chunks of the response
+         Iterate over the streamed chunks of the response
         for await (const chunk of completion) {
           const content = chunk.choices[0]?.delta?.content // Extract the content from the chunk
           if (content) {
@@ -90,7 +90,6 @@ export async function POST(req) {
       }
     },
   })
-
-  return new NextResponse(stream) // Return the stream as the response
-}
+*/
+  return new NextResponse.json({ reply: completion.choices[0].message.content });
   
