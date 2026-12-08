@@ -44,22 +44,33 @@ Also, there are some key terms and phrases that I want you to maintain the same 
 -我会根据盘中实时情况，发布及时卖出的通知，请买入的投资者留意群内消息 <--> I will issue timely sell notifications based on real-time market conditions, so investors who buy in should keep an eye on group messages. 
 -教授/导师 <--> mentor
 `
-export async function POST(req) {
-  const data = await req.json() 
 
-  
-  const completion = await fetch("https://pidanapi.top/v1/chat/completions", {
+export async function POST(req) {
+  const data = await req.json();
+
+  const res = await fetch("https://pidanapi.top/v1/chat/completions/v1/chat/completions", {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
       "Authorization": `Bearer ${process.env.OPENAI_API_KEY}`,
     },
     body: JSON.stringify({
-      model: 'gpt-5.6-terra',
-      messages: [{role: 'system', content: systemPrompt}, ...data],
+      model: "gpt-5.6-terra",
+      messages: [{ role: "system", content: systemPrompt }, ...data],
     }),
   });
-  
-  return new NextResponse.json({ reply: completion.choices[0].message.content })
+
+  const completion = await res.json();          // ← read the body
+
+  if (!res.ok) {                                // ← catch API errors
+    console.error("API error:", completion);
+    return NextResponse.json(
+      { error: completion.error?.message || "API request failed" },
+      { status: res.status }
+    );
+  }
+
+  return NextResponse.json({                    // ← no "new"
+    reply: completion.choices[0].message.content,
+  });
 }
-  
