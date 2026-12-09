@@ -64,6 +64,7 @@ export async function POST(req) {
     body: JSON.stringify({
       model: "gpt-6.2-sol",
       messages: [{ role: "system", content: systemPrompt }, ...data],
+      reasoning_effort: "low",
     }),
   });
 
